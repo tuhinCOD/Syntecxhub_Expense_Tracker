@@ -1,0 +1,69 @@
+@use "sass:color";
+@use "variables" as *;
+
+/* background color */
+@each $k, $v in $colors{
+  .bg-#{$k}{
+    background: $v;
+  }
+}
+
+/* background dark color */
+@each $k, $v in $colors{
+  .bg-dark-#{$k}{
+    background: color.adjust($v, $lightness: -5%);
+  }
+}
+
+/* background dark color */
+@each $k, $v in $colors{
+  .bg-light-#{$k}{
+    background: color.adjust($v, $lightness: 5%);
+  }
+}
+
+/* text color */
+@each $k, $v in $colors{
+  .text-#{$k}{
+    color: color.adjust($v, $lightness: 10%);
+  }
+}
+
+/* custom button bg color and hover */
+@each $k, $v in $colors{
+  .btn-#{$k}{
+    background: $v;
+    @if $k == "yellow"{
+      color: #000;
+    } @else{
+      color: #fff;
+    }
+
+    &:hover{
+      background: color.adjust($v, $lightness: -15%);
+      @if $k == "yellow"{
+        color: #000;
+      } @else{
+        color: #fff;
+      }
+    }
+  }
+}
+
+/* outline button */
+@each $k, $v in $colors{
+  .btn-outline-#{$k}{
+    border: 1px solid $v;
+    color: $v;
+    &:hover {
+      border-color: color.adjust($v, $lightness: -10%);
+      background: $v;
+      @if $k == "yellow"{
+        color: #000;
+      }
+      @else{
+        color: #fff;
+      }
+    }
+  }
+}
